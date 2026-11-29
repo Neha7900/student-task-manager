@@ -1,0 +1,114 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Student Task Report</h2>
+
+    <div class="card shadow p-3">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Task Assignment ID</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Task Name</th>
+                        <th>Due Date</th>
+                        <th>Submission Date</th>
+                        <th>Status</th>
+                        <th>Marks</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in student_tasks %}
+
+                    <tr>
+                        <td>{{ record.student_task_id }}</td>
+
+                        <td>
+                            {{ record.first_name }}
+                            {{ record.last_name }}
+                        </td>
+
+                        <td>{{ record.course_name }}</td>
+
+                        <td>{{ record.task_name }}</td>
+
+                        <td>{{ record.due_date }}</td>
+
+                        <td>{{ record.submission_date }}</td>
+
+                        <td>
+                            {% if record.submission_status == 'submitted' %}
+                                <span class="badge bg-success">Submitted</span>
+
+                            {% elif record.submission_status == 'late' %}
+                                <span class="badge bg-danger">Late</span>
+
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ record.marks_obtained if record.marks_obtained is not none else '-' }}
+                            /
+                            {{ record.maximum_marks }}
+                        </td>
+
+                        <td>
+                            {{ record.remarks if record.remarks else '-' }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9" class="text-center">
+                            No task assignments found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-3">
+
+        <a href="{{ url_for('assign_task') }}"
+           class="btn btn-primary">
+            Assign New Task
+        </a>
+
+        <a href="{{ url_for('tasks') }}"
+           class="btn btn-secondary">
+            View Tasks
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="btn btn-dark">
+            Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Assign Task to Student</h2>
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+
+            <!-- Select Student -->
+            <div class="mb-3">
+                <label class="form-label">Select Student</label>
+
+                <select name="student_id" class="form-control" required>
+                    <option value="">Select Student</option>
+
+                    {% for student in students %}
+                        <option value="{{ student.student_id }}">
+                            {{ student.first_name }} {{ student.last_name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <!-- Select Task -->
+            <div class="mb-3">
+                <label class="form-label">Select Task</label>
+
+                <select name="task_id" class="form-control" required>
+                    <option value="">Select Task</option>
+
+                    {% for task in tasks %}
+                        <option value="{{ task.task_id }}">
+                            {{ task.task_name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <!-- Submission Status -->
+            <div class="mb-3">
+                <label class="form-label">Submission Status</label>
+
+                <select name="submission_status" class="form-control" required>
+                    <option value="pending">Pending</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="late">Late</option>
+                </select>
+            </div>
+
+            <!-- Marks -->
+            <div class="mb-3">
+                <label class="form-label">Marks Obtained</label>
+
+                <input type="number"
+                       name="marks_obtained"
+                       class="form-control"
+                       min="0"
+                       placeholder="Enter marks">
+            </div>
+
+            <!-- Remarks -->
+            <div class="mb-3">
+                <label class="form-label">Remarks</label>
+
+                <textarea name="remarks"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter remarks"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-primary">
+                Assign Task
+            </button>
+
+            <button type="reset" class="btn btn-secondary">
+                Reset
+            </button>
+
+            <a href="{{ url_for('tasks') }}" class="btn btn-dark">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('student_tasks') }}" class="btn btn-success">
+            View Student Task Report
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
